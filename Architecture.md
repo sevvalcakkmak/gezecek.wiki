@@ -16,12 +16,6 @@ flowchart LR
   RTG --> ORS["OpenRouteService"]
   HTL --> BK["Booking.com via RapidAPI"]
 
-  BFF --> REDIS[(Redis Cache)]
-  REDIS --> BFF
-  HTL --> REDIS
-  RTG --> REDIS
-  ITN --> REDIS
-
   UI --> Storage
   Storage --> UI
 ```

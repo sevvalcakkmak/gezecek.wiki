@@ -9,12 +9,14 @@ flowchart LR
   UI -->|REST JSON| GW["api-gateway"]
   GW --> BFF["bff-mobile"]
 
-  BFF --> FLT["flight-service (stub)"]
-  BFF --> HTL["hotel-service (Booking.com via RapidAPI)"]
+  BFF --> FLT["flight-service"]
+  BFF --> HTL["hotel-service"]
   BFF --> ITN["itinerary-service"]
-  ITN --> RTG["routing-service (OpenRouteService)"]
+  ITN --> RTG["routing-service"]
   RTG --> ORS["OpenRouteService"]
-  HTL --> BK["Booking.com via RapidAPI"]
+
+  FLT --> BK["Booking.com via RapidAPI"]
+  HTL --> BK
 
   UI --> Storage
   Storage --> UI
@@ -66,6 +68,26 @@ sequenceDiagram
   BK-->>HTL: results (price/night, rating, amenities)
   HTL-->>BFF: normalized hotels[]
   BFF-->>App: hotels[] (+ pins)
+```
+
+***
+
+## Sequence — Flight Search
+```mermaid
+sequenceDiagram
+  participant App as "React Native"
+  participant GW as "api-gateway"
+  participant BFF as "bff-mobile"
+  participant FLT as "flight-service"
+  participant BK as "Booking.com (RapidAPI)"
+
+  App->>GW: POST /search/flights {origin, destination, departDate, returnDate, filters}
+  GW->>BFF: route
+  BFF->>FLT: searchFlights(...)
+  FLT->>BK: /flights/search (RapidAPI)
+  BK-->>FLT: results (price, duration, stops, legs)
+  FLT-->>BFF: normalized flightOptions[]
+  BFF-->>App: flightOptions[] (sortable/filterable)
 ```
 
 ***

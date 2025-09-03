@@ -13,7 +13,7 @@
 
 ## Overview
 
-The **Travel Planner** is a web application designed to simplify trip planning. It allows users to search for flights and hotels, and its core differentiator is an intelligent itinerary generator that recommends Points of Interest (POIs) based on user preferences and optimizes their daily schedule to minimize travel time.
+The **Travel Planner** is a mobil application designed to simplify trip planning. It allows users to search for flights and hotels, and its core differentiator is an intelligent itinerary generator that recommends Points of Interest (POIs) based on user preferences and optimizes their daily schedule to minimize travel time.
 
 ## Functional Requirements
 

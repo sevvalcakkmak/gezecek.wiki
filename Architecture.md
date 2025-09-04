@@ -73,7 +73,7 @@ sequenceDiagram
   participant HTL as "hotel-service"
   participant BK as "Booking.com (RapidAPI)"
 
-  App->>GW: POST /search/hotels {city, checkIn, checkOut, filters}
+  App->>GW: POST /hotels/search {city, checkIn, checkOut, filters}
   GW->>BFF: route
   BFF->>HTL: searchHotels(...)
   HTL->>BK: /hotels/search (RapidAPI)
@@ -81,7 +81,7 @@ sequenceDiagram
   HTL-->>BFF: normalized hotels[]
   BFF-->>App: hotels[] (+ pins)
 ```
-* App `POST /search/hotels` (city, dates, filters).
+* App `POST /hotels/search` (city, dates, filters).
 * BFF -> hotel-service -> Booking (RapidAPI).
 * hotel-service normalizes to `HotelOption[]` -> BFF -> App (cards + map pins).
 * On provider failure show a friendly message.
@@ -97,7 +97,7 @@ sequenceDiagram
   participant FLT as "flight-service"
   participant BK as "Kiwi.com (RapidAPI)"
 
-  App->>GW: POST /search/flights {origin, destination, departDate, returnDate, filters}
+  App->>GW: POST /flights/search {origin, destination, departDate, returnDate, filters}
   GW->>BFF: route
   BFF->>FLT: searchFlights(...)
   FLT->>BK: /flights/search (RapidAPI)
@@ -105,7 +105,7 @@ sequenceDiagram
   FLT-->>BFF: normalized flightOptions[]
   BFF-->>App: flightOptions[] (sortable/filterable)
 ```
-* App `POST /search/flights` (origin, destination, depart/return, filters).
+* App `POST /flights/search` (origin, destination, depart/return, filters).
 * BFF -> **flight-service** -> **Kiwi (RapidAPI)**.
 * flight-service normalizes to **`FlightOption[]`** -> BFF -> App (sortable/filterable).
 * On provider failure show a friendly message.

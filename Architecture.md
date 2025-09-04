@@ -13,8 +13,8 @@ flowchart LR
   BFF --> HTL["hotel-service"]
   BFF --> ITN["itinerary-service"]
 
-  FLT --> BK["Booking.com via RapidAPI"]
-  HTL --> BK
+  FLT --> KW[Kiwi.com via RapidAPI]
+  HTL --> BK["Booking.com via RapidAPI"]
   ITN --> ORS["OpenRouteService"]
 
   UI --> Storage
@@ -23,7 +23,7 @@ flowchart LR
 * **Mobile -> api-gateway:** HTTPS + JSON (REST). One front door: CORS, light rate-limit, versioning (`/api/v1`).
 * **Gateway -> BFF:** Just routing. BFF shapes/merges data for mobile.
 * **BFF -> flight-service / hotel-service / itinerary-service:** Internal REST. BFF delegates work and aggregates results.
-* **flight-service -> Booking (RapidAPI):** Get flight prices/options.
+* **flight-service -> Kiwi (RapidAPI):** Get flight prices/options.
 * **hotel-service -> Booking (RapidAPI):** Get hotel results.
 * **itinerary-service -> OpenRouteService:** Ask for POIs and travel times (matrix/directions) directly.
 * **React Native - AsyncStorage:** Store last itinerary.
@@ -95,7 +95,7 @@ sequenceDiagram
   participant GW as "api-gateway"
   participant BFF as "bff-mobile"
   participant FLT as "flight-service"
-  participant BK as "Booking.com (RapidAPI)"
+  participant BK as "Kiwi.com (RapidAPI)"
 
   App->>GW: POST /search/flights {origin, destination, departDate, returnDate, filters}
   GW->>BFF: route
@@ -106,7 +106,7 @@ sequenceDiagram
   BFF-->>App: flightOptions[] (sortable/filterable)
 ```
 * App `POST /search/flights` (origin, destination, depart/return, filters).
-* BFF -> **flight-service** -> **Booking (RapidAPI)**.
+* BFF -> **flight-service** -> **Kiwi (RapidAPI)**.
 * flight-service normalizes to **`FlightOption[]`** -> BFF -> App (sortable/filterable).
 * On provider failure show a friendly message.
 

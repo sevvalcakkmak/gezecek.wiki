@@ -50,57 +50,57 @@ Features planned for future iterations after the MVP is launched.
 ## API Integrations
 
 *@RequestMapping("/api/v1/sessions")*
-    @GetMapping("/{sessionId}")
-    @PutMapping("/{sessionId}/preferences")
+   - @GetMapping("/{sessionId}")
+   - @PutMapping("/{sessionId}/preferences")
 
 
 *@RequestMapping("/api/v1/flights")*
-    @PostMapping("/search")
-    @GetMapping("/search/{searchId}")
-    @PostMapping("/search/{searchId}/filter")
-    @GetMapping("/{flightId}/details")
+   - @PostMapping("/search")
+   - @GetMapping("/search/{searchId}")
+   - @PostMapping("/search/{searchId}/filter")
+   - @GetMapping("/{flightId}/details")
 
 
 *@RequestMapping("/api/v1/hotels")*
-    @PostMapping("/search")
-    @GetMapping("/search/{searchId}")
-    @PostMapping("/search/{searchId}/filter")
-    @GetMapping("/{hotelId}/details")
-    @GetMapping("/{hotelId}/rooms")
+   - @PostMapping("/search")
+   - @GetMapping("/search/{searchId}")
+   - @PostMapping("/search/{searchId}/filter")
+   - @GetMapping("/{hotelId}/details")
+   - @GetMapping("/{hotelId}/rooms")
 
 
 *@RequestMapping("/api/v1/pois")*
-    @PostMapping("/search")
-    @GetMapping("/categories")
-    @GetMapping("/popular")
-    @PostMapping("/{poiId}/reviews")
+   - @PostMapping("/search")
+   - @GetMapping("/categories")
+   - @GetMapping("/popular")
+   - @PostMapping("/{poiId}/reviews")
 
 
 *@RequestMapping("/api/v1/plans")*
-    @PostMapping
-    @GetMapping
-    @GetMapping("/{planId}")
-    @PutMapping("/{planId}")
-    @PostMapping("/{planId}/flights")
-    @PostMapping("/{planId}/hotels")
-    @PostMapping("/{planId}/pois")
-    @DeleteMapping("/{planId}")
-    @PostMapping("/{planId}/duplicate")
-    @GetMapping("/{planId}/cost-breakdown")
-    @PostMapping("/{planId}/share")
-    @GetMapping("/shared/{shareToken}")
+   - @PostMapping
+   - @GetMapping
+   - @GetMapping("/{planId}")
+   - @PutMapping("/{planId}")
+   - @PostMapping("/{planId}/flights")
+   - @PostMapping("/{planId}/hotels")
+   - @PostMapping("/{planId}/pois")
+   - @DeleteMapping("/{planId}")
+   - @PostMapping("/{planId}/duplicate")
+   - @GetMapping("/{planId}/cost-breakdown")
+   - @PostMapping("/{planId}/share")
+   - @GetMapping("/shared/{shareToken}")
 
 
 *@RequestMapping("/api/v1/locations")*
-    @GetMapping("/search")
-    @GetMapping("/popular")
-    @GetMapping("/{locationId}/weather")
+   - @GetMapping("/search")
+   - @GetMapping("/popular")
+   - @GetMapping("/{locationId}/weather")
 
 
 *@RequestMapping("/api/v1/admin")*
-    @GetMapping("/health")
-    @PostMapping("/cache/clear")
-    @GetMapping("/stats")
+   - @GetMapping("/health")
+   - @PostMapping("/cache/clear")
+   - @GetMapping("/stats")
 
 ## Data Models
 

@@ -49,16 +49,19 @@ Features planned for future iterations after the MVP is launched.
 
 ## API Integrations
 
-*@RequestMapping("/api/v1/sessions")*
+**USER-SESSION-CONTROLLER**
+*@RequestMapping("/sessions")*
+   - @PostMapping("/create")
+   - @GetMapping("/")
    - @GetMapping("/{sessionId}")
-   - @PutMapping("/{sessionId}/preferences")
+   - @DeleteMapping("/{sessionId")
 
-
-*@RequestMapping("/api/v1/flights")*
-   - @PostMapping("/search")
-   - @GetMapping("/search/{searchId}")
-   - @PostMapping("/search/{searchId}/filter")
-   - @GetMapping("/{flightId}/details")
+**FLIGHT-CONTROLLER**
+*@RequestMapping("/api/flights")*
+   - @PostMapping("/round-trip")
+   - @PostMapping("/one-way")
+   - @GetMapping("/{searchId}")
+   - @GetMapping("/test")
 
 
 *@RequestMapping("/api/v1/hotels")*
